@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "671607887417",
+    "project_id": "nearu-app-3ef0d",
+    "storage_bucket": "nearu-app-3ef0d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:671607887417:android:de56e071686f9374c1dfe8",
+        "android_client_info": {
+          "package_name": "com.example.near_u"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCmIeX76WW6WKej5dyARdK-IZpGV8rMlB0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
