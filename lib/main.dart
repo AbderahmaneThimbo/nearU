@@ -4,6 +4,7 @@ import 'package:firebase_app_check/firebase_app_check.dart';
 
 import 'firebase_options.dart';
 import 'app.dart';
+import 'services/notification_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -26,6 +27,8 @@ Future<void> main() async {
     appleProvider: AppleProvider.debug, // pour iOS / macOS en mode dev
     // si tu fais du web : webRecaptchaSiteKey: 'TA_CLE_RECAPTCHA_V3'
   );
+
+  await NotificationService().initialize();
 
   runApp(const NearUApp());
 }

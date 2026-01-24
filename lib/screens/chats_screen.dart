@@ -75,9 +75,8 @@ class ChatsScreen extends StatelessWidget {
                   }
 
                   final userData =
-                      userSnapshot.data!.data() as Map<String, dynamic>?;
-                  if (userData == null) return const SizedBox();
-
+                      Map<String, dynamic>.from(userSnapshot.data!.data() as Map<String, dynamic>);
+                  userData['uid'] = otherUserId; 
                   final otherUser = UserModel.fromJson(userData);
                   final lastMessage = chatData['lastMessage'] ?? '';
                   final timestamp =
@@ -98,12 +97,21 @@ class ChatsScreen extends StatelessWidget {
                         horizontal: 16, vertical: 8),
                     leading: CircleAvatar(
                       radius: 28,
-                      backgroundImage: otherUser.photoUrl != null
-                          ? NetworkImage(otherUser.photoUrl!)
-                          : null,
-                      child: otherUser.photoUrl == null
-                          ? Text(otherUser.displayName[0].toUpperCase())
-                          : null,
+                      backgroundImage: null,
+                      child: otherUser.photoUrl != null
+                          ? ClipOval(
+                              child: Image.network(
+                                otherUser.photoUrl!,
+                                width: 56,
+                                height: 56,
+                                fit: BoxFit.cover,
+                                errorBuilder: (context, error, stackTrace) {
+                                  return Text(otherUser.displayName[0]
+                                      .toUpperCase());
+                                },
+                              ),
+                            )
+                          : Text(otherUser.displayName[0].toUpperCase()),
                     ),
                     title: Text(
                       otherUser.displayName,
@@ -138,18 +146,11 @@ class ChatsScreen extends StatelessWidget {
                         if (isUnread) ...[
                           const SizedBox(height: 4),
                           Container(
-                            padding: const EdgeInsets.all(6),
+                            width: 12,
+                            height: 12,
                             decoration: const BoxDecoration(
                               color: AppColors.primary,
                               shape: BoxShape.circle,
-                            ),
-                            child: Text(
-                              unreadCount.toString(),
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 10,
-                                fontWeight: FontWeight.bold,
-                              ),
                             ),
                           ),
                         ],

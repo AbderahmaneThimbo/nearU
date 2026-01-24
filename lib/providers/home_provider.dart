@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:latlong2/latlong.dart';
 import '../models/user_model.dart';
@@ -14,6 +15,7 @@ class HomeProvider extends ChangeNotifier {
   LatLng? get currentPosition => _currentPosition;
   List<UserModel> get nearbyUsers => _nearbyUsers;
   bool get isLoading => _isLoading;
+  User? get currentUser => AuthService.currentUser;
 
   Future<void> initialize() async {
     _isLoading = true;

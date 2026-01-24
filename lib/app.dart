@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:near_u/providers/chat_provider.dart';
 import 'package:near_u/providers/home_provider.dart';
 import 'package:near_u/providers/profile_provider.dart';
+import 'package:near_u/providers/theme_provider.dart';
 import 'package:near_u/screens/home_screen.dart';
 import 'package:near_u/widgets/custom_bottom_bar.dart';
 import 'package:provider/provider.dart';
@@ -19,21 +20,31 @@ class NearUApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
+        // ThemeProvider en premier pour être accessible partout
+        ChangeNotifierProvider(create: (_) => ThemeProvider()),
+
+        // Stream pour l'authentification
         StreamProvider<fb_auth.User?>(
           create: (_) => fb_auth.FirebaseAuth.instance.authStateChanges(),
           initialData: null,
         ),
+
+        // Autres providers
         ChangeNotifierProvider(create: (_) => HomeProvider()),
         ChangeNotifierProvider(create: (_) => ChatProvider()),
         ChangeNotifierProvider(create: (_) => ProfileProvider()),
       ],
-      child: MaterialApp(
-        title: 'NearU',
-        theme: AppTheme.light,
-        darkTheme: AppTheme.dark,
-        themeMode: ThemeMode.system,
-        debugShowCheckedModeBanner: false,
-        home: const _Root(),
+      child: Consumer<ThemeProvider>(
+        builder: (context, themeProvider, child) {
+          return MaterialApp(
+            title: 'NearU',
+            theme: AppTheme.light,
+            darkTheme: AppTheme.dark,
+            themeMode: themeProvider.themeMode, // Utilise le thème du provider
+            debugShowCheckedModeBanner: false,
+            home: const _Root(),
+          );
+        },
       ),
     );
   }
@@ -52,7 +63,6 @@ class _RootState extends State<_Root> {
   @override
   void initState() {
     super.initState();
-
     Future.delayed(const Duration(seconds: 5), () {
       if (mounted) {
         setState(() {
@@ -87,8 +97,7 @@ class _HomeShell extends StatefulWidget {
 }
 
 class _HomeShellState extends State<_HomeShell> {
-  int _currentIndex = 0;
-
+  int _currentIndex = 1;
   final _screens = const [
     ChatsScreen(),
     HomeScreen(),
@@ -108,7 +117,6 @@ class _HomeShellState extends State<_HomeShell> {
       initialData: 0,
       builder: (context, snapshot) {
         final unreadCount = snapshot.data ?? 0;
-
         return Scaffold(
           body: _screens[_currentIndex],
           bottomNavigationBar: CustomBottomBar(

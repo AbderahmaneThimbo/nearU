@@ -2,9 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../services/chat_service.dart';
 import '../services/auth_service.dart';
+import '../services/notification_service.dart';
 
 class ChatProvider extends ChangeNotifier {
   final ChatService _chatService = ChatService();
+  int _lastUnreadCount = 0;
+
+  ChatProvider() {
+    // Listen for new messages to trigger notifications
+    getUnreadCount().listen((count) {
+      if (count > _lastUnreadCount) {
+        NotificationService().showNotification(
+          id: DateTime.now().millisecondsSinceEpoch ~/ 1000,
+          title: 'Nouveau message',
+          body: 'Vous avez de nouveaux messages non lus',
+        );
+      }
+      _lastUnreadCount = count;
+    });
+  }
 
   // Stream of chats for the current user
   Stream<QuerySnapshot> getUserChats() {

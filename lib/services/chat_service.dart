@@ -107,7 +107,9 @@ class ChatService {
         final data = doc.data();
         final unreadCounts = data['unreadCounts'] as Map<String, dynamic>?;
         if (unreadCounts != null) {
-          total += (unreadCounts[currentUser.uid] as num? ?? 0).toInt();
+          final count = (unreadCounts[currentUser.uid] as num? ?? 0).toInt();
+          // debugPrint('Chat ${doc.id}: unread for me (${currentUser.uid}) = $count'); // Debug
+          total += count;
         }
       }
       return total;
